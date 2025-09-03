@@ -1,0 +1,42 @@
+# Node modules and build output
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Editor settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Misc
+*.local
+
+# Dependency directories
+app_ui/node_modules/
+
+# Ignore coverage reports
+coverage/
+
+# Ignore test output
+*.test-results

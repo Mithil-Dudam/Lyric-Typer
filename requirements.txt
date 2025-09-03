@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+lyricsgenius
+python-dotenv
+python-multipart
