@@ -1,16 +1,15 @@
 import api from "../Api";
 import { useEffect, useState, useRef } from "react";
-    // Track start time and WPM (moved inside Home)
 
 function Home(){
     // User input for custom song/artist
     const [customSong, setCustomSong] = useState("");
     const [customArtist, setCustomArtist] = useState("");
 
-    // Track start time and WPM (must be inside Home)
+    // Track start time and WPM
     const [startTime, setStartTime] = useState<number | null>(null);
     const [wpm, setWpm] = useState<number>(0);
-    // Remove timer selection
+
     const [testStarted, setTestStarted] = useState<boolean>(false);
     const [testEnded, setTestEnded] = useState<boolean>(false);
     const [finalStats, setFinalStats] = useState<{wpm:number, accuracy:number, correct:number, total:number} | null>(null);
@@ -60,8 +59,6 @@ function Home(){
             setSpinner(false)
         }
     }
-
-    // Removed auto-fetch on page load. Lyrics are fetched only when user clicks a button.
 
     // End test if user pauses for 3 seconds
     useEffect(() => {
@@ -297,7 +294,6 @@ function Home(){
                         <p className="mt-4 text-blue-700 text-lg font-semibold">Fetching Lyrics...</p>
                     </div>
                 )}
-                {/* Song title and artist card always looks the same; button replaced by WPM when typing starts */}
                 {!lyrics && (
                     <div className="w-full max-w-xl mx-auto flex flex-col items-center justify-center mt-10">
                         {!testStarted && !testEnded && (!lyrics || lyrics.length === 0) ? (
@@ -365,7 +361,6 @@ function Home(){
                 )}
                 {lyrics && (
                     <div className="w-full max-w-3xl mx-auto mt-8">
-                        {/* Song name and artist card always visible after lyrics are fetched */}
                         {(songName || artist) && lyrics.length > 0 && (
                             <div className="flex flex-row items-center justify-center bg-white/80 rounded-xl shadow px-8 h-14 mb-6 gap-6">
                                 <span className="text-xl font-bold text-blue-700">{songName}</span>
